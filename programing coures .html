@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>programing grades</title>
+</head>
+<body>
+    <div>
+        <ul class="navlist">
+    <a href="course.html">back</a>
+    <h1>Programming Learning  </h1>
+  <br>
+    <p>Grade 1 – Beginner (Baby Coder):
+At this level, learners start by understanding what coding actually is and how logic works. They explore the basics of HTML and CSS, learn to create simple web pages, and get familiar with basic syntax and structure. The main goal is to understand how code flows and build confidence with simple designs. <br><br>
+
+Grade 2 – Intermediate (Logic Builder):
+This stage focuses on strengthening logic and problem-solving skills. Students start learning JavaScript or Python, practice loops, conditions, and arrays, and create small projects like a calculator or to-do list. The goal here is to make programs that actually perform tasks and build a foundation in programming logic.<br><br>
+
+Grade 3 – Developer Level:
+Now it’s time to move towards real-world development. Learners understand how front-end and back-end work together, start using APIs, and explore frameworks like React or Node.js. The goal is to build and host their own web applications with creativity and confidence. <br><br>
+
+Grade 4 – Advanced Developer:
+At this stage, developers dive deeper into databases such as MySQL or MongoDB. They learn about authentication, deployment, and debugging, while creating full-stack projects that connect both the frontend and backend. The aim is to create complete, functional, and user-friendly web applications. <br><br>
+
+Grade 5 – Pro / Engineer Level:
+This is the expert level. Learners master Data Structures and Algorithms (DSA), understand system design, scalability, and optimization. They start contributing to open-source projects or working on real-world applications. The goal is to become capable of solving complex problems and building high-performance software systems.</p><br><br>
+   <h1>1 INTRODUCTION</h1>
+   <p>The competency to design, implement and execute algorithms in a programming language is one of the core graduation requirements for the bachelor of science (B.S.) program related to computer science [1] As a result, the number of grading programming assignments in programming courses continues to increase to ensure that students are adequately trained and instructed for continuous enhancement students' programming ability [2]. However, programming is a tough course to teach and learn, as it involves not only engineering issues but also paradigms of thought [3] The training procedure and methodology of hands-on practice provided by programming assignments are totally different from the skills training by repeating such as riding a horse, or archery. Instructors should give students instant feedback for their programming assignments according to the Ebbinghaus forgetting curve in psychology. Unfortunately, coding is slow and evaluating assignments is slowly, too. A programming assignment for a unit usually takes approximately two weeks, resulting in the risk of inconsistent grading and delayed feedback. Students could receive their grades after they had forgotten the ideas of solutions for a released programming assignment. Moreover, unzipping, downloading, working through, running, and providing feedback place a great burden on instructors.<br>Nowadays, automated grading tools like Online Judge (OJ) system are widely adopted, benefiting both instructors and students directly [4]. With the provision of immediate feedback, students are able to submit their code and promptly view the assessment outcomes. Students may revise and resubmit their code, thereby establishing a cycle of ongoing refinement. The rapid feedback supports self-directed learning, removing the former requirement to endure a wait for several days to receive graded assignments and feedback. Furthermore, it mitigates students' apprehensions regarding the potential forgetting of the initial problem-solving methodologies prior to re-submission. Such a feature is beneficial for the reinforcement of students' learning retention and the solidification of their skills [5]. Nevertheless, the majority of OJ systems assess students' solutions exclusively through black-box testing: if a program passes 3 or more test cases, then full marks, otherwise 0. This is motivation example here: given the start and end times of an examination, such as 8:30 AM and 10:30 AM, calculate the total duration for the examination in Java. What follows is a solution taken from an actual student's submission.
+
+Obviously, the solution cannot pass any OJ system. An instructor could review the source code and assigns a grade of "B" using a five-level scoring. Therefore, an alternative OJ system that can grade students' programming assignments based on source code as an instructor does is expected.
+
+<br>The remainder of this paper is structured as follows: section 2 explores some of the work that has been done for the automated programming automated grading issues. Section 3 describes the proposed LLM approach. The experiments to train the model proposed and test the prototype system, as well as result analysis are shown in detail in section 4. Last, section 5 ends with conclusions and suggestions for the further work.</p> <br><br>
+<h1>2 REVIEW OF RELATED WORK</h1>
+<p>This paper focuses solely on the automatic grading algorithms and systems applied to programming assignments. This topic has been of interest to computer science educators since 1960s [6] It remains continually attractive to researchers up to the present [7]-[15]. Most systems perform fully automated assessment to offer approximately instantaneous feedback, which can increase student satisfaction [10]. Most research focused on assessing correctness. Dynamic and static approaches are both used to automate the assessment of programming assignments [10]. Dynamic approaches, primarily black-box tests, need to run the programs submitted. Static approaches evaluate a student's submission by comparing it against one or more solutions provided by educators [11]. The static approaches apply various methods to evaluate the similarity between a student's submission and the suggested solution(s), such as ASTs(Abstract Syntax Trees), control flow graphs, or dependency graphs [14].
+
+The Virtual Teaching Assistant [16] matches a student' submission against location-free or location-specific patterns, relaxing the strict specification of program output and allowing for partial marks to be awarded for programs with partial functional correctness. Location-free means the order of program output tokens or characters or specific structure can be ignored when determining the grade. Conversely, if the order of the output or the specific structure does impact the grade, the pattern is referred as location-specific. The semantic similarity-based approach has also been studied.
+
+There are many systems employ dynamic approach in the educational technology domain, such as LeetCode (leetcode.com), Codeforces (codeforces.com), PKU JudgeOnline (poj.org). These solutions are dedicated to instant feedback mechanisms for programmers. For example, CG Online Judge (course.educg.net) is one of the excellent teaching platforms for computer science. CG assesses student submissions for programming assignments through a couple of black-box test cases as the other OJs do. In addition, CG provides multiple strategies for aligning expected outputs with the actual outputs generated by the student's program, some of them are detailed below:<br>1. Perfect Match: This is the default and most frequently utilized matching strategy of the OJ system. It mandates that the student's program output strictly aligns with the predefined expected output. For the purpose of comparison, white space characters—such as tabs, spaces, and control characters that are not visually apparent—are automatically eliminated from the commencement and termination of lines, along with any blank lines.
+
+<br>2. Exact Matching: This approach demands that the student's program output mirror the expected output with complete precision. In contrast to the "Perfect Match" strategy, it does not overlook any whitespace characters, including line breaks.
+
+<br>3. Wildcard Matching: This strategy permits the use of wildcard characters, such as the asterisk (*) and question mark (?), to denote the expected output in a case-insensitive manner. Furthermore, wildcard fuzzy matching is applicable in contexts where the output spans multiple lines. In such cases, the output lines from the user's program will be deemed correct provided they constitute a subset of the expected output.
+
+<br>4. Regular expression matching: The expected output is expressed by regular expressions.
+
+<br>5. Set Matching: The expected output is equal to the set of user program outputs (by line), regardless of line order.
+
+<br>6. Longest Common Subsequence Matching.
+
+<br>7. Edit Distance Matching.
+
+<br><br>These distinctive features imply that both instructors and students expect an objective grade which matches students' effort as exactly as an OJ can.
+
+Machine learning technology trains a model on data sets by various algorithms firstly, then predicts outcomes by the model without human intervention. Supervised learning stands out as a widely implemented strategy, where algorithms are meticulously trained on datasets meticulously annotated by human graders. In contrast, unsupervised learning allows algorithms to autonomously delve into unlabeled datasets, seeking to identify underlying patterns and commonalities among student submissions. In this context, machine learning methods such as regression model, decision trees and support vector machines are leveraged to classify code segments [17]-[20].
+
+For the case of performance evaluation, most papers primarily compare grades from the automatic assessment tools to ones provided by human graders. However, it is more difficult to reproduce results and compare tools with a common dataset since lacks of benchmark. Furthermore, most of these systems cannot award partial grades for incomplete programs, resulting in students receiving a zero grade. In contrast, a human grader would typically gives partial marks for source code that implements a subset of the features or has minor logical errors or syntax errors. Deep learning models, with their capacity to process vast quantities of data, distill intricate features, and render nuanced judgments, have become increasingly popular within automated grading systems [21]-[25]. The field of deep learning has seen significant evolution in recent times, particularly in the realm of automatic grading, where it demonstrates markedly superior performance compared to conventional machine learning models.</p>
+<h1>3 THE PROPOSED SYSTEM</h1>
+<p>Our proposed system integrates the analytical prowess of a LLM to mitigate the inherent limitations of conventional black-box test assessment methodologies in programming education. Suppose given a set of programming assignment P and a set of solutions submitted by students S. Initially, our approach involves the training of a deep learning model designed to produce concise summaries from the source code. This is achieved through the application of a state-of-the-art code-based transformer word embedding model, known as CodeBERT(www.microsoft.com/en-us/research/project/code-intelligence). CodeBERT, a pre-trained language model developed by Microsoft, is specifically tailored for the processing of source code, facilitating tasks such as code similarity detection, summarization, and completion. The initial transformation performed by CodeBERT entails the conversion of the source codes within 
+S
+ into a vector representation, thereby laying the groundwork for subsequent analysis and summarization processes.
+
+Once the summarization model has been adequately trained, it proceeds to generate summarizations for each student submission. This is achieved through a Transformer model, meticulously designed with a multi-head self-attention mechanism, which enables it to adeptly handle the complexities of natural language processing tasks.
+
+<br>For each programming assignment 
+p
+∈
+P
+ , the set of generated summarizations is represented as 
+D
+(
+s
+,
+p
+)
+ . Within this set, each individual summarization 
+d
+∈
+D
+(
+s
+,
+p
+)
+ is meticulously compared against the textual description of the assignment p using the MiniLM-L6 model [21]. This comparison serves as the basis for evaluating the students' responses, which are then assigned a grade on 5-point Likert scale ranging from A to E.
+
+The grading criterion is as follows: if 
+s
+i
+m
+i
+l
+a
+r
+i
+t
+y
+(
+p
+,
+d
+)
+ falls within the range of [0.9, 1], the system assigns the highest grade, "A". This approach ensures a standardized and objective method of assessment that aligns with established academic standards.
+
+Our approach is predicated on an innovative approach to assessing programming assignments, focusing on the measurement of semantic similarity rather than on traditional source code comparison. The core idea is to compare the natural language (NL) representation of the semantics encapsulated within a student's assessed program to the NL description provided for the programming assignment itself. This method diverges from the conventional practice of aligning student submissions with a set of instructor-provided solutions. Although the solutions for a given assignment can differ widely, offering diverse pathways to the same output, the underlying semantics remain consistent and distinctive. Our methodology adeptly addresses this diversity by employing semantic-preserving transformations. By the way of summarization, we endeavor to mitigate syntactic discrepancies and distill the essence of the code into a concise, semantically equivalent NL text. Particularly, This approach shows students the degree of correctness by 5-score method rather than "pass" or "failed". Figure 1 provides a visual representation of our grading methodology. Regardless of whether the submitted source code is error-prone or incomplete, it is subjected to a comprehensive evaluation process.
+
+<br> <img src="Screenshot from 2025-10-24 10-31-46.png" alt=" The work flow of the system">
+The proposed system comprises two pivotal modules: the first is an LLM module designed to generate summaries, and the second is dedicated to calculating semantic similarity. As depicted in Figure 2, the summarization module follows the coder-decoder architecture, where CodeBERT services as its encoder. CodeBERT represents the vanguard of bimodal pre-trained models, adept at handling both programming and natural languages. Constructed atop a multi-layer Transformer network, CodeBERT is capable of capturing the intricate semantic interplays between programming languages and natural language, thereby enhancing semantic comprehension. This model employs mask attention matrices alongside prefix adapters, harnessing cross-modal content such as AST and code comments to refine the representation of code. It adeptly converts the AST representation of the source code into a sequence that maintains all structural integrity. The encoder processes the textual natural language description of programming assignments P, along with the solutions in the form of source code S. We use the commonly defined categorical cross-entropy to specify the model's training loss function. The loss function is defined as follows:
+
+H
+(
+p
+,
+q
+)
+=
+n
+∑
+i
+=
+1
+ 
+p
+(
+x
+i
+)
+log
+q
+(
+x
+i
+)
+
+(1)
+n
+ represents the number of training samples, and the task can be viewed as the difficulty of representing the probability distribution 
+p
+(
+x
+)
+ through the probability distribution 
+q
+(
+x
+)
+ .
+
+</p>
+<H1>PROGRAMING GRADES</H1>
+<table>
+    <tr>
+      <th>Skill Area</th>
+      <th>Description</th>
+      <th>Grade</th>
+    </tr>
+    <tr>
+      <td>HTML</td>
+      <td>Structure of web pages — headings, paragraphs, links, and layouts.</td>
+      <td>A</td>
+    </tr>
+    <tr>
+      <td>CSS</td>
+      <td>Styling and design — colors, spacing, and responsive layouts.</td>
+      <td>A</td>
+    </tr>
+    <tr>
+      <td>JavaScript</td>
+      <td>Logic, interaction, and dynamic content on web pages.</td>
+      <td>B+</td>
+    </tr>
+    <tr>
+      <td>Python</td>
+      <td>Problem-solving, logic building, and automation basics.</td>
+      <td>A-</td>
+    </tr>
+    <tr>
+      <td>C Programming</td>
+      <td>Core logic and understanding of memory and control structures.</td>
+      <td>B</td>
+    </tr>
+    <tr>
+      <td>Git & GitHub</td>
+      <td>Version control, commits, and collaboration.</td>
+      <td>A</td>
+    </tr>
+    <tr>
+      <td>VS Code</td>
+      <td>Using extensions, debugging, and managing projects.</td>
+      <td>A+</td>
+    </tr>
+    <tr>
+      <td>Problem Solving</td>
+      <td>Logical thinking, pattern recognition, and debugging.</td>
+      <td>B+</td>
+    </tr>
+    <tr>
+      <td>Web Development</td>
+      <td>Building complete projects combining HTML, CSS, JS.</td>
+      <td>A</td>
+    </tr>
+  </table>
+</div>
+</body>
+</html>
